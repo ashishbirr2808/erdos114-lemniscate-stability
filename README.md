@@ -21,3 +21,11 @@ python bnb.py 0.009 0.1 final_a.jsonl; python bnb.py 0.1 1.8898815748423128 fina
 python verify_coverage.py final_a.jsonl final_b.jsonl --recheck 25
 ```
 Exploratory numerics: `lem.py`, `lemacc.py`, `fam.py`, `famhp.py` (40-digit check), `model.py` (cusp model).
+
+## New: sharp local stability (Theorem S)
+For p = z³ + az + b with δ = max(|a|^{1/2}, ||b|−1|^{1/3}) ≤ 0.1:  L* − ℓ(p) ≥ 0.5 δ (exponent sharp; best constant 0.938307…).
+```
+python bnb3d.py A dir_A.jsonl; python bnb3d.py B dir_B.jsonl     # ~65 min on 2 cores
+python verify_dirs.py dir_A.jsonl dir_B.jsonl
+```
+`modeln.py`: blow-up model deficit for general degree (numerics behind the all-degree conjecture).
