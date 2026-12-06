@@ -32,14 +32,14 @@ It was proved for $n=3$ by Dahlke, for all large $n$ by Tao, and it has been ann
 We ask how fast $\ell$ decreases away from the extremal polynomial, and which perturbations are the most costly and the
 least costly. Our main results are the following.
 (i) For cubics $p=z^3+az+b$ we prove the uniform estimate
-$\ell(z^3-1)-\ell(p)\ge 0.5\,\delta(p)$ with $\delta(p)=\max(|a|^{1/2},||b|-1|^{1/3})\le 0.1$;
-the exponent is optimal and the best constant is $0.93830\ldots$.
-(ii) In every degree the radial perturbation $z^n+b$, $b\to1$, has an exact decay constant
-$2n-\frac{2^{1-1/n}}{1-1/(2n)}\,{}_2F_1\big(1-\tfrac1n,1-\tfrac1{2n};2-\tfrac1{2n};-1\big)=2n-2\log2+O(1/n)$.
-(iii) Slowest directions may be taken with all critical values on the unit circle, by an argument in the spirit of
-Eremenko and Hayman, and numerically the slowest direction is always the one in which a single simple critical point
-detaches from the multiple critical point of $z^n+1$. Its constant grows roughly like $\log n$, so the cusp of $\ell$ at
-$z^n-1$ becomes increasingly anisotropic. Part (i) rests on an interval-arithmetic certificate, and as a by-product we
+$\ell(z^3-1)-\ell(p)\ge 0.5\,\delta(p)$ whenever $\delta(p)=\max(|a|^{1/2},||b|-1|^{1/3})\le 0.1$.
+Numerically the best constant is $0.93830\ldots$, so the order of decay is exactly linear in $\delta$.
+(ii) In every degree the model decay constant of the radial perturbation $z^n+b$, $b\to1$, is computed exactly:
+it equals $2n-\frac{2^{1-1/n}}{1-1/(2n)}\,{}_2F_1\big(1-\tfrac1n,1-\tfrac1{2n};2-\tfrac1{2n};-1\big)=2n-2\log2+O(1/n)$.
+(iii) We sketch an argument, in the spirit of Eremenko and Hayman, that slowest directions may be taken with all critical
+values on the unit circle. Numerically, in degrees $3$ to $7$, the slowest direction is the one in which a single simple
+critical point detaches from the multiple critical point of $z^n+1$; its constant stays within a few percent of $\log n$,
+while the radial constant grows like $2n$, so the cusp of $\ell$ at $z^n-1$ becomes increasingly anisotropic. Part (i) rests on an interval-arithmetic certificate, and as a by-product we
 obtain an independent computer-assisted proof of the degree-three conjecture.
 \end{abstract}
 
@@ -66,9 +66,10 @@ $p_t(z)=t^nQ(z/t)-1$, Yu~\cite{Yu26} identifies a two-term expansion of the defi
 slowest decay. These are the subject of this paper.
 
 At $z^n+1$ the origin is an $(n-1)$-fold critical point whose critical value lies on the unit circle, so the length has a
-cusp there. In natural homogeneous coordinates the cusp is of exact order one, and its profile is the function $D(Q)$ on
-the space of directions. We compute this profile rigorously in degree three, exactly in the radial direction for every degree,
-and numerically on its whole domain in degrees $3$ to $7$.
+cusp there. In natural homogeneous coordinates the deficit is linear in the distance, and its profile is the function
+$D(Q)$ on the space of directions. We bound this profile rigorously from below in degree three, compute it exactly in the
+radial direction for every degree, and explore it numerically: on all directions for $n=3$, on the relevant strata for
+$n=4$ and $5$, and on special families for $n\le7$.
 
 \subsection*{Main results}
 
@@ -77,30 +78,37 @@ Let $p(z)=z^3+az+b$ and $\delta(p)=\max\big(|a|^{1/2},\,||b|-1|^{1/3}\big)$. If 
 \[
 \Lst-\ell(p)\ \ge\ 0.5\,\delta(p),\qquad \Lst=\ell(z^3-1)=2^{1/3}\sqrt{\pi}\,\frac{\Gamma(1/6)}{\Gamma(2/3)}=9.17972422234\ldots
 \]
-The exponent is optimal. Along $p_r(z)=z^3+rz+\sqrt{1-4r^3/27}$ one has $\Lst-\ell(p_r)=D_3\,\delta+o(\delta)$ with
-$D_3=0.9383070858636552\ldots$, and along $z^3+b$ with $b\uparrow1$ the constant is $4.48100520133\ldots$.
 \end{theorem}
+
+\begin{remark}[Sharpness]\label{rem:sharp}
+Numerically the exponent cannot be improved and the best constant is $D_3=0.9383070858636552\ldots$: along
+$p_r(z)=z^3+rz+\sqrt{1-4r^3/27}$, where $\delta=\sqrt r$, the ratio $(\Lst-\ell(p_r))/\delta$ equals $0.938307$ to six
+digits at $r=10^{-6}$ and $r=10^{-4}$ (40-digit arithmetic) and at several values of $r$ up to $10^{-2}$ (standard
+quadrature). Along $z^3+b$ with $b\uparrow1$
+the ratio tends to $4.48100520133\ldots$ (Theorem~\ref{thm:R}). We have certified only the lower bound; a matching
+certified upper bound would make the sharp constant rigorous.
+\end{remark}
 
 Every cubic is a translate of one of the form $z^3+az+b$, and $\ell$ is invariant under translation, rotation and
 multiplication by unimodular constants, so Theorem~\ref{thm:S} covers all monic cubics near the orbit of $z^3+1$.
-The certified constant $0.5$ is a little more than half of the true minimum $D_3$; the gap comes from the interval
-enclosures, not from the mathematics.
+The certified constant $0.5$ is a little more than half of the numerical minimum $D_3$; the gap comes mostly from the
+interval enclosures.
 
 \begin{theorem}[The radial constant in every degree]\label{thm:R}
-For $n\ge2$ the decay constant of the radial direction, that is the model deficit $D$ of Section~\ref{sec:model} for
-$Q(\zeta)=\zeta^n$ with the line moved to unit distance from the critical value, equals
+For $n\ge2$ the decay constant of the radial direction, that is the model deficit $D(\zeta^n-1)$ of
+Section~\ref{sec:model} (the deficit of the curve $\mathrm{Re}\,\zeta^n=1$), equals
 \[
 D^{\mathrm{rad}}_n=2n-2^{1-\frac1n}\int_0^1 u^{-\frac1{2n}}(1+u)^{\frac1n-1}\,du
 =2n-\frac{2^{1-1/n}}{1-1/(2n)}\,{}_2F_1\big(1-\tfrac1n,1-\tfrac1{2n};2-\tfrac1{2n};-1\big),
 \]
-and $D^{\mathrm{rad}}_n=2n-2\log2+O(1/n)$. Consequently, by the expansion along homothetic paths~\cite{Yu26},
-$\ell(z^n+1)-\ell(z^n+1-d)=D^{\mathrm{rad}}_n\,d^{1/n}+o(d^{1/n})$ as $d\downarrow0$; for $n=3$ this is also covered by
-Theorem~\ref{thm:S}.
+and $D^{\mathrm{rad}}_n=2n-2\log2+O(1/n)$. Combined with the expansion along homothetic paths~\cite{Yu26}, this gives
+$\ell(z^n+1)-\ell(z^n+1-d)=D^{\mathrm{rad}}_n\,d^{1/n}+o(d^{1/n})$ as $d\downarrow0$.
 \end{theorem}
 
 \begin{proposition}[Slow directions sit on the circle]\label{prop:T}
 For each $n\ge3$ the normalised decay constant $D/M^{1/n}$ (Section~\ref{sec:model}) attains its minimum, and some minimiser
-has every critical value on the unit circle, apart possibly from those of maximal size.
+has every critical value either on the line $i\R$ (which corresponds to the unit circle at the blow-up scale) or on the
+boundary of the normalising disc.
 \end{proposition}
 
 Proposition~\ref{prop:T} is proved by transferring Eremenko and Hayman's deformation argument to the decay constant; we give
@@ -203,7 +211,8 @@ $|\alpha|=1$, $\beta\in[-1,1]$ & 1322 & 0.5002\\
 \caption{The certificate for Theorem~\ref{thm:S}.}\label{tab:faces}
 \end{table}
 
-The sharp constant is attained on the face $|\alpha|=1$ at $\alpha=1$, $\beta=0$: both critical values lie on the circle.
+Numerically the minimum of the model constant, $0.93831$, is attained on the face $|\alpha|=1$ at $\alpha=1$, $\beta=0$,
+where both critical values lie on the circle.
 Across $1{,}053$ sampled directions, those that disconnect the lemniscate all have constant at least $1.54$.
 
 \section{The radial direction in every degree}\label{sec:R}
@@ -222,10 +231,6 @@ $2^{-1/n}\int_0^1u^{-1/(2n)}(1+u)^{1/n-1}du$, which gives the formula. The hyper
 the expansion follows from $\int_0^1(1+u)^{-1}du=\log2$.
 \end{proof}
 
-\begin{remark}
-$D^{\mathrm{rad}}_2=2.39628046947\ldots$ coincides, to all twelve digits computed, with the model constant of the degree-four
-Chebyshev direction. This is consistent with $T_4=T_2\circ T_2$, and suggests a composition rule for the decay constant.
-\end{remark}
 
 \section{General degree: the decay profile}\label{sec:model}
 
@@ -233,9 +238,10 @@ Let $Q$ be monic of degree $n\ge3$ with no $\zeta^{n-1}$ term, and define
 \[
 D(Q)=\int_\R\Big[|y|^{-(n-1)/n}-\sigma_Q(iy)\Big]\,dy .
 \]
-This is the corner-cutting deficit of $Q^{-1}(i\R)$ relative to the $2n$ rays $\mathrm{Re}\,\zeta^n=0$. It is the leading
-coefficient of the deficit along $t^nQ(z/t)-1$, as identified by Yu~\cite{Yu26}; Sections 3 and 4 make the uniform version
-rigorous for $n=3$. $D$ is unchanged by adding imaginary constants to $Q$, and $D(t^nQ(\zeta/t))=t\,D(Q)$ for $t>0$.
+This is the corner-cutting deficit of $Q^{-1}(i\R)$ relative to the $2n$ rays $\mathrm{Re}\,\zeta^n=0$, and the same
+definition makes sense for $n=2$. The blow-up identity of Section 3 shows that $D(Q)$ is the coefficient of $t$ in the
+deficit along $t^nQ(z/t)-1$ (Yu~\cite{Yu26} gives a two-term expansion of this deficit); Sections 3 and 4 give a uniform
+lower bound for $n=3$. $D$ is unchanged by adding imaginary constants to $Q$, and $D(t^nQ(\zeta/t))=t\,D(Q)$ for $t>0$.
 Let $M(Q)$ be the radius of the smallest disc centred on $i\R$ that contains all critical values.
 
 \begin{proof}[Sketch of proof of Proposition~\ref{prop:T}]
@@ -267,11 +273,12 @@ $n=3$, four for $n=4$).
 \toprule
 $n$ & 3 & 4 & 5 & 6 & 7\\
 \midrule
-one petal & 1.6252 & 1.7092 & 1.7584 & 1.7914 & 1.8153\\
-Chebyshev & 1.6252 & 2.3963 & 3.2064 & 4.0547 & 4.8944\\
+one petal & 1.625 & 1.709 & 1.758 & 1.795 & 1.828\\
+Chebyshev & 1.625 & 2.396 & 3.206 & 4.055 & 4.894\\
 \bottomrule
 \end{tabular}
 \caption{Decay constant $D$ normalised by the largest critical point, for the one-petal and Chebyshev directions.
+One-petal values are high precision (uncertainty about $0.005$ for $n=6,7$); Chebyshev values use standard quadrature.
 The one-petal value is the smallest among all shapes with two distinct critical points in every degree tested.}\label{tab:petal}
 \end{table}
 
@@ -282,8 +289,8 @@ The one-petal value is the smallest among all shapes with two distinct critical 
 $n$ & 3 & 4 & 5 & 6 & 7\\
 \midrule
 radial (Theorem~\ref{thm:R}) & 4.4810 & 6.5182 & 8.5390 & 10.5524 & 12.5617\\
-one petal & 0.9383 & 1.3956 & 1.6682 & 1.8501 & 1.9806\\
-ratio & 4.78 & 4.67 & 5.12 & 5.70 & 6.34\\
+one petal & 0.9383 & 1.3956 & 1.6680 & 1.853 & 1.995\\
+ratio & 4.78 & 4.67 & 5.12 & 5.69 & 6.30\\
 $\log n$ & 1.0986 & 1.3863 & 1.6094 & 1.7918 & 1.9459\\
 \bottomrule
 \end{tabular}
@@ -295,21 +302,23 @@ Further evidence:
 \begin{itemize}
 \item $n=4$: $2{,}988$ samples of the stratum on which all critical values lie on the line. The infimum is approached as two
 critical points merge into the one-petal shape ($1.709227$ against $1.713953$ at the nearest non-degenerate sample, computed
-to 20 digits).
+with 20-digit arithmetic).
 \item $n=5$: $2{,}743$ stratum samples, a scan of the sub-family with one double critical point (the constant decreases
 monotonically towards the triple merge), and high-precision values $1.758177$ at the one-petal shape, $1.7768$ and $1.8150$
 nearby.
 \item Polynomials with exactly two critical values (Shabat type) were enumerated by multiplicity pattern for $n=4$, $5$ and
-$6$. The one-petal shape is the strict minimum, with gaps $1.57$, $0.018$ and $0.017$ at 18 digits. In degrees $5$ and $6$
-every runner-up lies within about $1\%$ and has exactly one simple critical point over one of the two values.
+$6$, using Newton's method from random starts (so completeness of the list is not proved). The one-petal shape is the
+strict minimum, with gaps $1.57$, $0.018$ and $0.017$; every competitor within $0.03$ of the minimum was recomputed with
+18-digit arithmetic. In degrees $5$ and $6$ every runner-up lies within about $1\%$ and has exactly one simple critical
+point over one of the two values.
 \item Along the line, $D$ is concave in the position of a single critical value, and of a cluster of coincident values,
 between collisions, with downward cusps at collisions. For $n=4$, $810$ of $812$ uniformly spaced points have $D''<0$ and the
 other two are at the level of numerical noise; for $n=5$ five cluster runs behave the same way.
 \end{itemize}
 Concavity along the line would reduce minimisers to polynomials with two critical values, which for each $n$ is a finite
-comparison over plane trees. We do not have a proof of this step. The log-convexity theorem of Kuznetsova and
-Tkachev~\cite{KT03} gives the analogous statement in the transverse direction (moving the line), but its Plancherel
-argument does not apply to moving a single critical value.
+comparison over plane trees. We do not have a proof of this step. Kuznetsova and Tkachev~\cite{KT03} prove convexity
+properties of lengths of level sets as the level varies, by a Plancherel argument; that argument does not apply to moving a
+single critical value, which changes the polynomial rather than the level.
 
 \section{Open questions}
 \begin{enumerate}
@@ -318,7 +327,7 @@ argument does not apply to moving a single critical value.
 the least favourable direction.
 \item Is there a closed form for $D_3=0.93830708586\ldots$? The radial constant is hypergeometric (Theorem~\ref{thm:R}),
 but standard constants involving $\pi$, $\sqrt3$, $\Gamma(1/3)$, $\log2$ and $\log3$ do not fit.
-\item Explain the coincidence $D^{\mathrm{rad}}_2=D(\text{Chebyshev}_4)$ by a composition law for $D$.
+\item Certify a matching upper bound in degree three, so that the sharp constant $D_3$ becomes rigorous.
 \item Give an explicit global constant: $\ell(z^3-1)-\ell(p)\ge c\min(1,\delta(p))$ for all monic cubics.
 \end{enumerate}
 
@@ -337,13 +346,13 @@ statements and takes responsibility for the content.
 \bibitem{Dah26} B.~E.~Dahlke, \emph{The cubic Erd\H{o}s-Herzog-Piranian lemniscate inequality}, preprint, Zenodo (2026),
 doi:10.5281/zenodo.20318611.
 \bibitem{EH99} A.~Eremenko and W.~Hayman, \emph{On the length of lemniscates}, Michigan Math.\ J.\ \textbf{46} (1999), no.~2,
-409 to 415.
+409-415.
 \bibitem{EHP58} P.~Erd\H{o}s, F.~Herzog and G.~Piranian, \emph{Metric properties of polynomials}, J.\ Analyse Math.\
-\textbf{6} (1958), 125 to 148.
+\textbf{6} (1958), 125-148.
 \bibitem{FN08} A.~Fryntov and F.~Nazarov, \emph{New estimates for the length of the Erd\H{o}s-Herzog-Piranian lemniscate},
 arXiv:0808.0717 (2008).
 \bibitem{KT03} O.~S.~Kuznetsova and V.~G.~Tkachev, \emph{Length functions of lemniscates}, Manuscripta Math.\ \textbf{112}
-(2003), no.~4, 519 to 538.
+(2003), no.~4, 519-538.
 \bibitem{Tao25} T.~Tao, \emph{The maximal length of the Erd\H{o}s-Herzog-Piranian lemniscate in high degree},
 arXiv:2512.12455 (2025).
 \bibitem{Yu26} Y.~Yu, \emph{Erd\H{o}s-Herzog-Piranian conjecture: length deficit has a two-term expansion along homothetic
