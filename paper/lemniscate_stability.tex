@@ -17,32 +17,34 @@
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Lst}{L^{*}}
 
-\title[Stability of the Erd\H{o}s--Herzog--Piranian inequality]{Sharp local stability of the Erd\H{o}s--Herzog--Piranian\\ lemniscate inequality in degree three,\\ and the structure of slowest directions}
-\author{[Author name]}
-\address{[Affiliation]}
-\email{[email]}
+\title[How fast does a lemniscate shrink?]{How fast does a lemniscate shrink?\\ Sharp stability for the Erd\H{o}s-Herzog-Piranian problem}
+\author{Ashish Ranjan}
+\address{Indian Institute of Technology Bombay, Powai, Mumbai 400076, India}
+\email{ashishranjan0828@gmail.com}
 \date{\today}
 
 \begin{document}
+
 \begin{abstract}
 For a monic polynomial $p$ let $\ell(p)$ be the length of the lemniscate $\{|p|=1\}$.
-The Erd\H{o}s--Herzog--Piranian conjecture, that $\ell(p)\le \ell(z^n-1)$ for monic $p$ of degree $n$,
-was proved for $n=3$ by Dahlke and has recently been claimed for every degree by Zhang.
-We study the \emph{stability} of this inequality. For cubics we prove the sharp local estimate
-\[
-\ell(z^3-1)-\ell(p)\ \ge\ 0.5\,\delta(p),\qquad \delta(p)=\max\big(|a|^{1/2},\,\big||b|-1\big|^{1/3}\big),
-\]
-for $p=z^3+az+b$ with $\delta(p)\le 0.1$; the exponent is optimal and the best constant is $0.93830\ldots$.
-The proof combines a blow-up at the extremal polynomial, an exact formula making the singularity of the
-length integrand explicit, and an interval-arithmetic certificate. As a by-product we give an independent
-computer-assisted proof of the degree-three case. For general degree we show, by an argument in the spirit
-of Eremenko--Hayman, that slowest directions of decay may be taken with all critical values on the unit circle,
-and we present numerical evidence (degrees $3$--$7$) that the slowest direction is the one in which a single
-simple critical point splits off from the $(n-1)$-fold critical point of $z^n+1$.
+The Erd\H{o}s-Herzog-Piranian conjecture states that $\ell(p)\le \ell(z^n-1)$ for monic $p$ of degree $n$.
+It was proved for $n=3$ by Dahlke, for all large $n$ by Tao, and it has been announced in every degree by Zhang.
+We ask how fast $\ell$ decreases away from the extremal polynomial, and which perturbations are the most costly and the
+least costly. Our main results are the following.
+(i) For cubics $p=z^3+az+b$ we prove the uniform estimate
+$\ell(z^3-1)-\ell(p)\ge 0.5\,\delta(p)$ with $\delta(p)=\max(|a|^{1/2},||b|-1|^{1/3})\le 0.1$;
+the exponent is optimal and the best constant is $0.93830\ldots$.
+(ii) In every degree the radial perturbation $z^n+b$, $b\to1$, has an exact decay constant
+$2n-\frac{2^{1-1/n}}{1-1/(2n)}\,{}_2F_1\big(1-\tfrac1n,1-\tfrac1{2n};2-\tfrac1{2n};-1\big)=2n-2\log2+O(1/n)$.
+(iii) Slowest directions may be taken with all critical values on the unit circle, by an argument in the spirit of
+Eremenko and Hayman, and numerically the slowest direction is always the one in which a single simple critical point
+detaches from the multiple critical point of $z^n+1$. Its constant grows roughly like $\log n$, so the cusp of $\ell$ at
+$z^n-1$ becomes increasingly anisotropic. Part (i) rests on an interval-arithmetic certificate, and as a by-product we
+obtain an independent computer-assisted proof of the degree-three conjecture.
 \end{abstract}
 
 \subjclass[2020]{30C10, 31A05, 65G40}
-\keywords{lemniscate, Erd\H{o}s--Herzog--Piranian conjecture, stability, interval arithmetic, computer-assisted proof}
+\keywords{lemniscate, Erd\H{o}s-Herzog-Piranian conjecture, stability, interval arithmetic, computer-assisted proof}
 
 \maketitle
 
@@ -50,57 +52,81 @@ simple critical point splits off from the $(n-1)$-fold critical point of $z^n+1$
 
 For a monic polynomial $p$ of degree $n$ write $E(p)=\{z\in\C:|p(z)|=1\}$ and $\ell(p)$ for its length.
 Erd\H{o}s, Herzog and Piranian~\cite{EHP58} conjectured that $\ell(p)\le \ell(z^n-1)$ (Erd\H{o}s problem \#114).
-Eremenko and Hayman~\cite{EH99} proved existence of extremal polynomials, showed that an extremal may be chosen with all
-critical points on $E(p)$, and settled $n=2$. Fryntov and Nazarov~\cite{FN09} proved that $z^n-1$ is a local maximiser,
+Eremenko and Hayman~\cite{EH99} proved that extremal polynomials exist, that an extremal may be chosen with all critical
+points on $E(p)$, and settled $n=2$. Fryntov and Nazarov~\cite{FN08} proved that $z^n-1$ is a local maximiser.
 Tao~\cite{Tao25} proved the conjecture for all sufficiently large $n$, Dahlke~\cite{Dah26} proved it for $n=3$, and
-Zhang~\cite{Zha26} has announced a proof for every degree, with equality only for $(z-z_0)^n-e^{i\theta}$.
+Zhang~\cite{Zha26} has announced a proof in every degree, with equality only for $(z-z_0)^n-e^{i\theta}$.
 
-Once the inequality is known, the natural next question is quantitative: \emph{how fast does $\ell$ decrease away from the
-extremal polynomial?} At $z^n+1$ the origin is an $(n-1)$-fold critical point whose critical value lies on the unit circle,
-and the length is not differentiable there. Our first result identifies the exact order of decay for cubics.
+With the inequality settled, the natural next question is \emph{quantitative}: how much shorter is $E(p)$ when $p$ is at a
+given distance from $z^n-1$? Two results point in this direction. For sufficiently large $n$, Tao's argument gives
+$\ell(p)\le \ell(z^n-1)-c\|p\|+o(\|p\|)$ with an absolute but unspecified constant $c$, where $\|p\|$ measures the
+dispersion of the critical points together with $n|1+p(0)|^{1/n}$~\cite{Tao25}. Along a single homothetic path
+$p_t(z)=t^nQ(z/t)-1$, Yu~\cite{Yu26} identifies a two-term expansion of the deficit whose leading term is $t\,D(Q)$ for a
+``missing intersection'' integral $D(Q)$. Neither gives an explicit uniform constant, the best constant, or the direction of
+slowest decay. These are the subject of this paper.
 
-\begin{theorem}[Sharp local stability, $n=3$]\label{thm:S}
+At $z^n+1$ the origin is an $(n-1)$-fold critical point whose critical value lies on the unit circle, so the length has a
+cusp there. In natural homogeneous coordinates the cusp is of exact order one, and its profile is the function $D(Q)$ on
+the space of directions. We compute this profile rigorously in degree three, exactly in the radial direction for every degree,
+and numerically on its whole domain in degrees $3$ to $7$.
+
+\subsection*{Main results}
+
+\begin{theorem}[Sharp uniform stability for cubics]\label{thm:S}
 Let $p(z)=z^3+az+b$ and $\delta(p)=\max\big(|a|^{1/2},\,||b|-1|^{1/3}\big)$. If $\delta(p)\le 0.1$ then
 \[
 \Lst-\ell(p)\ \ge\ 0.5\,\delta(p),\qquad \Lst=\ell(z^3-1)=2^{1/3}\sqrt{\pi}\,\frac{\Gamma(1/6)}{\Gamma(2/3)}=9.17972422234\ldots
 \]
-The exponent is optimal: along $p_r(z)=z^3+rz+\sqrt{1-4r^3/27}$ one has $\Lst-\ell(p_r)=D_3\,\delta+o(\delta)$ with
-$D_3=0.9383070858636552\ldots$, while along $z^3+b$, $b\uparrow 1$, the constant is $4.4810\ldots$.
+The exponent is optimal. Along $p_r(z)=z^3+rz+\sqrt{1-4r^3/27}$ one has $\Lst-\ell(p_r)=D_3\,\delta+o(\delta)$ with
+$D_3=0.9383070858636552\ldots$, and along $z^3+b$ with $b\uparrow1$ the constant is $4.48100520133\ldots$.
 \end{theorem}
 
-Every cubic is translation-equivalent to one of the form $z^3+az+b$, and $\ell$ is invariant under translation, rotation and
-multiplication by unimodular constants, so Theorem~\ref{thm:S} is a statement about all monic cubics near the orbit of $z^3+1$.
+Every cubic is a translate of one of the form $z^3+az+b$, and $\ell$ is invariant under translation, rotation and
+multiplication by unimodular constants, so Theorem~\ref{thm:S} covers all monic cubics near the orbit of $z^3+1$.
+The certified constant $0.5$ is a little more than half of the true minimum $D_3$; the gap comes from the interval
+enclosures, not from the mathematics.
 
-Along the way we obtain an independent proof of the degree-three conjecture (Theorem~\ref{thm:n3}); it differs from Dahlke's
-in that the singular part of the integrand is written in closed form and the near-extremal region is handled by a blow-up in
-which the scale parameter is an interval variable containing $0$.
+\begin{theorem}[The radial constant in every degree]\label{thm:R}
+For $n\ge2$ the decay constant of the radial direction, that is the model deficit $D$ of Section~\ref{sec:model} for
+$Q(\zeta)=\zeta^n$ with the line moved to unit distance from the critical value, equals
+\[
+D^{\mathrm{rad}}_n=2n-2^{1-\frac1n}\int_0^1 u^{-\frac1{2n}}(1+u)^{\frac1n-1}\,du
+=2n-\frac{2^{1-1/n}}{1-1/(2n)}\,{}_2F_1\big(1-\tfrac1n,1-\tfrac1{2n};2-\tfrac1{2n};-1\big),
+\]
+and $D^{\mathrm{rad}}_n=2n-2\log2+O(1/n)$. Consequently, by the expansion along homothetic paths~\cite{Yu26},
+$\ell(z^n+1)-\ell(z^n+1-d)=D^{\mathrm{rad}}_n\,d^{1/n}+o(d^{1/n})$ as $d\downarrow0$; for $n=3$ this is also covered by
+Theorem~\ref{thm:S}.
+\end{theorem}
 
-For general $n$ we study the \emph{model deficit} $D(Q)$ (Section~\ref{sec:model}), which governs the decay of $\ell$ in the
-direction $Q$ at scale $s$: $\Lst_n-\ell=s\,D(Q)+o(s)$. We prove (Proposition~\ref{prop:T}, with the indicated level of detail)
-that minimisers of $D$ may be taken with all critical values on the line corresponding to the unit circle, and we give
-numerical evidence for the following.
+\begin{proposition}[Slow directions sit on the circle]\label{prop:T}
+For each $n\ge3$ the normalised decay constant $D/M^{1/n}$ (Section~\ref{sec:model}) attains its minimum, and some minimiser
+has every critical value on the unit circle, apart possibly from those of maximal size.
+\end{proposition}
+
+Proposition~\ref{prop:T} is proved by transferring Eremenko and Hayman's deformation argument to the decay constant; we give
+the argument in sketch form and list what a complete write-up must check. Combining it with numerics we arrive at:
 
 \begin{conjecture}[One petal detaches]\label{conj:petal}
-For each $n\ge3$ the minimum of the normalised model deficit is attained at the direction
-$Q'(\zeta)=n(\zeta-c)^{n-2}(\zeta+(n-2)c)$ with both critical values on the line; that is, a single simple critical point
-splits off from the $(n-1)$-fold critical point of $z^n+1$.
+For each $n\ge3$ the slowest direction of decay away from $z^n-1$ is $Q'(\zeta)=n(\zeta-c)^{n-2}(\zeta+(n-2)c)$ with both
+critical values on the circle: a single simple critical point splits off from the multiple critical point of $z^n+1$.
 \end{conjecture}
 
-For $n=3$ this direction is the (rotated) Chebyshev polynomial; for $n\ge4$ it is not, and the Chebyshev direction is far from
-optimal (Table~\ref{tab:petal}).
+For $n=3$ this is the rotated Chebyshev direction, and it is exactly the family $p_r$ of Theorem~\ref{thm:S}. For $n\ge4$ it
+is not Chebyshev, and the Chebyshev direction is far from optimal (Table~\ref{tab:petal}). Table~\ref{tab:aniso} compares the
+fastest known and slowest known directions: the radial constant grows like $2n$, the one-petal constant roughly like $\log n$.
 
 \section{Reduction and an exact length formula}
 
 \subsection{Reduction to a one-parameter family}
-By Eremenko--Hayman~\cite[Lemmas 4--5]{EH99} there is an extremal polynomial all of whose critical values lie on $\mathbb T$.
-Normalising a monic cubic to $z^3+az+b$ with $b\ge0$ (translation and rotation), the critical values are $b\pm w$ with
-$w^2=-4a^3/27$. If $|b\pm w|=1$ then $b\,\mathrm{Re}\,w=0$, and one finds, up to symmetry,
+By Eremenko and Hayman~\cite[Lemmas 4 and 5]{EH99} there is an extremal polynomial all of whose critical values lie on the
+unit circle $\mathbb T$. Normalising a monic cubic to $z^3+az+b$ with $b\ge0$ (by translation and rotation), the critical
+values are $b\pm w$ with $w^2=-4a^3/27$. If $|b\pm w|=1$ then $b\,\mathrm{Re}\,w=0$, and up to symmetry one obtains
 \[
 p_r(z)=z^3+rz+b_r,\qquad b_r=\sqrt{1-4r^3/27},\qquad 0\le r\le A_0=(3\sqrt3/2)^{2/3},
 \]
 with $p_0=z^3+1$. The critical values of $p_r$ are $e^{\pm i\psi}$ with $\cos\psi=b_r$.
 
-\subsection{Explicit singularity}
+\subsection{The singularity in closed form}
 \begin{lemma}\label{lem:id}
 Let $p=z^3+az+b$ have critical points $\pm c$ and critical values $v_\pm$. For every $z$ with $p(z)=w$,
 \[
@@ -108,19 +134,20 @@ Let $p=z^3+az+b$ have critical points $\pm c$ and critical values $v_\pm$. For e
 \]
 \end{lemma}
 \begin{proof}
-$p(z)-p(\pm c)=(z\mp c)^2(z\pm 2c)$ and $p'(z)=3(z-c)(z+c)$; multiply and use $4c^2=-4a/3$.
+We have $p(z)-p(\pm c)=(z\mp c)^2(z\pm 2c)$ and $p'(z)=3(z-c)(z+c)$. Multiply the two identities and use $4c^2=-4a/3$.
 \end{proof}
-By the coarea formula and conjugation symmetry,
+The analogue in degree $n$ is $1/|Q'(\zeta)|=\sqrt{\prod_j|R_j(\zeta)|}\,/\,\big(n\sqrt{\prod_j|w-v_j|}\big)$ with
+$Q-v_j=(\zeta-c_j)^2R_j$ at simple critical points. By the coarea formula and conjugation symmetry,
 \begin{equation}\label{eq:L}
 \ell(p_r)=\frac23\int_0^\pi\frac{N_r(t)\,dt}{\sqrt{2|\cos t-b_r|}},\qquad N_r(t)=\sum_{p_r(z)=e^{it}}\sqrt{|z^2+4r/3|}.
 \end{equation}
-The numerator is bounded and continuous; the singular weight has closed-form antiderivatives (arcsine below $\psi$, arccosh above)
-after the elementary bound $2|\cos t-\cos\psi|\ge F\,|t^2-\psi^2|$ with an explicit factor $F$.
+The numerator is bounded and continuous. The singular weight has closed-form antiderivatives (arcsine below $\psi$, arccosh
+above) after the bound $2|\cos t-\cos\psi|\ge F\,|t^2-\psi^2|$ with an explicit factor $F$.
 
 \subsection{The value of $\Lst$}
-In polar coordinates $E(z^n-1)$ is $r^n=2\cos n\varphi$ and $ds=dr/\sqrt{1-r^{2n}/4}$, whence
-$\ell(z^n-1)=2^{1/n}B(\tfrac1{2n},\tfrac12)$; for $n=3$ this is the value in Theorem~\ref{thm:S}, certified in ball arithmetic
-as $9.1797242223432\pm7\cdot10^{-14}$.
+In polar coordinates $E(z^n-1)$ is $r^n=2\cos n\varphi$ and $ds=dr/\sqrt{1-r^{2n}/4}$, so
+$\ell(z^n-1)=2^{1/n}B(\tfrac1{2n},\tfrac12)$. For $n=3$ this is the value in Theorem~\ref{thm:S}, certified in ball
+arithmetic as $9.1797242223432\pm7\cdot10^{-14}$.
 
 \section{The degree-three inequality: an independent proof}
 
@@ -129,87 +156,110 @@ $\ell(p_r)<\Lst$ for every $r\in(0,A_0]$. Consequently $\ell(p)\le\Lst$ for ever
 \end{theorem}
 
 \begin{proof}[Proof outline]
-\emph{Local part, $0<r\le0.01$.} Put $s=\sqrt r$, $u=s^3$, $z=s\zeta$. Then $p_r=uF+b_r$ with $F=\zeta^3+\zeta$ and
-$z^3+1=uG+1$ with $G=\zeta^3$, and with $\sigma_H(W)=\sum_{H(\zeta)=W}1/|H'(\zeta)|$,
+\emph{Local part, $0<r\le0.01$.} Put $s=\sqrt r$, $u=s^3$ and $z=s\zeta$. Then $p_r=uF+b_r$ with $F=\zeta^3+\zeta$, and
+$z^3+1=uG+1$ with $G=\zeta^3$. With $\sigma_H(W)=\sum_{H(\zeta)=W}1/|H'(\zeta)|$,
 \[
 \frac{\Lst-\ell(p_r)}{s}=\frac1u\int_{-\pi}^{\pi}\big[\sigma_G(V)-\sigma_F(W)\big]\,dt,\quad V=\frac{e^{it}-1}{u},\ W=V+\frac{4u}{27(1+b_r)}.
 \]
-In the inner region $|t|\le Tu$ all quantities are analytic in $(u,t/u)$ \emph{including $u=0$}, so one interval box
+In the inner region $|t|\le Tu$ every quantity is analytic in $(u,t/u)$, \emph{including $u=0$}, so a single interval box
 $u\in[0,10^{-3}]$ treats all $r\le0.01$ at once. The outer region is controlled by a tail lemma: for $|W|\ge8$,
-$|\sigma_F(W)-|W|^{-2/3}|\le C_1|W|^{-2}$, proved by writing the roots as $\eta_k h(\eta_k^{-2})$ with $h^3+\varepsilon h=1$,
-isolating the branch $h(0)=1$ by Rouch\'e for $|\varepsilon|\le1/4$, and bounding the Taylor remainder by the maximum principle
-evaluated in ball arithmetic. With $T=50$ we certify $(\Lst-\ell(p_r))/s\ge0.5842$.
+$|\sigma_F(W)-|W|^{-2/3}|\le C_1|W|^{-2}$. To prove it, write the roots as $\eta_k h(\eta_k^{-2})$ with $h^3+\varepsilon h=1$,
+isolate the branch $h(0)=1$ by Rouch\'e's theorem for $|\varepsilon|\le1/4$, and bound the Taylor remainder by the maximum
+principle evaluated in ball arithmetic. With $T=50$ we certify $(\Lst-\ell(p_r))/s\ge0.5842$.
 
-\emph{Global part, $0.009\le r\le A_0$.} Using \eqref{eq:L}, roots are enclosed by Weierstrass--Durand--Kerner inclusion discs
-(Braess--Hadeler) and, near the singular angle, by a Rouch\'e cluster around the critical point; weights are bounded by the
-closed forms above. A branch-and-bound over $837$ intervals in $r$ certifies $\ell(p_r)\le 9.1797231<9.179724220<\Lst$.
-Coverage is checked independently, and $25$ random intervals were re-verified from scratch.
+\emph{Global part, $0.009\le r\le A_0$.} Using \eqref{eq:L}, roots are enclosed by Weierstrass inclusion discs
+(Braess and Hadeler) and, near the singular angle, by a Rouch\'e cluster around the critical point. The weights are bounded
+by the closed forms above. A branch and bound over $837$ intervals in $r$ certifies $\ell(p_r)\le 9.1797231<\Lst$.
+The coverage of $[0.009,A_0]$ is checked independently, and $25$ random intervals were recomputed from scratch.
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:S}}\label{sec:S}
 
-Rotate so that $b>0$ and set $s=\delta(p)$, $u=s^3$, $\alpha=a/s^2$, $\beta=(1-b)/u$, so $\max(|\alpha|^{3/2},|\beta|)=1$.
-With $F=\zeta^3+\alpha\zeta$,
+Rotate so that $b>0$ and set $s=\delta(p)$, $u=s^3$, $\alpha=a/s^2$ and $\beta=(1-b)/u$, so that
+$\max(|\alpha|^{3/2},|\beta|)=1$. With $F=\zeta^3+\alpha\zeta$,
 \[
 \frac{\Lst-\ell(p)}{s}=\frac1u\int_{-\pi}^{\pi}\big[\sigma_G(V)-\sigma_F(V+\beta)\big]\,dt.
 \]
-The directions form two faces: $|\beta|=1,\ |\alpha|\le1$ and $|\alpha|=1,\ |\beta|\le1$; the symmetries
+The directions form two faces, $\{|\beta|=1,\ |\alpha|\le1\}$ and $\{|\alpha|=1,\ |\beta|\le1\}$. The symmetries
 $\alpha\mapsto\omega\alpha$ ($\omega^3=1$) and $\alpha\mapsto\bar\alpha$ reduce to $\arg\alpha\in[0,\pi/3]$.
-For each box of directions and $u\in[0,10^{-3}]$ the inner integral over $|y|\le50$ ($y=t/u$) is bounded as before, using the
-exact enclosures $\mathrm{Re}\,V\in[-uy^2/2,0]$, $\mathrm{Im}\,V\in y[1-(uy)^2/6,1]$ and the general form of Lemma~\ref{lem:id}
-(critical point $c=i\sqrt{\alpha/3}$ chosen off the branch cut). The outer region uses the tail lemma (valid for $|\alpha|\le1$)
-and an explicit bound on $|V+\beta|^{-2/3}-|V|^{-2/3}$. A branch-and-bound with $1{,}376$ boxes tiling both faces certifies the
-lower bound $0.5002$ (Table~\ref{tab:faces}).
+For each box of directions, and for all $u\in[0,10^{-3}]$ simultaneously, the inner integral over $|y|\le50$ ($y=t/u$) is
+bounded using the exact enclosures $\mathrm{Re}\,V\in[-uy^2/2,0]$ and $\mathrm{Im}\,V\in y[1-(uy)^2/6,1]$, together with
+Lemma~\ref{lem:id}; the critical point is taken as $c=i\sqrt{\alpha/3}$, which keeps the square root off its branch cut.
+The outer region uses the tail lemma (valid for $|\alpha|\le1$) and the bound
+$\big||V+\beta|^{-2/3}-|V|^{-2/3}\big|\le\tfrac13|V|^{-2/3}|\varepsilon|(1-|\varepsilon|)^{-4/3}$ with
+$|\varepsilon|\le\pi^2u/4+\pi^2/(4T^2)$. A branch and bound with $1{,}376$ boxes tiling both faces certifies the lower bound
+$0.5002$ (Table~\ref{tab:faces}). Since $s\le0.1$ is equivalent to $u\le10^{-3}$, this proves Theorem~\ref{thm:S}.
 
 \begin{table}[h]
 \centering
 \begin{tabular}{lcc}
 \toprule
-Face & boxes & smallest certified deficit\\
+Face & boxes & smallest certified constant\\
 \midrule
 $\beta=\pm1$, $|\alpha|\le1$ & 54 & 0.5028\\
 $|\alpha|=1$, $\beta\in[-1,1]$ & 1322 & 0.5002\\
 \bottomrule
 \end{tabular}
-\caption{Certificate for Theorem~\ref{thm:S}.}\label{tab:faces}
+\caption{The certificate for Theorem~\ref{thm:S}.}\label{tab:faces}
 \end{table}
 
-\section{General degree: the model deficit}\label{sec:model}
+The sharp constant is attained on the face $|\alpha|=1$ at $\alpha=1$, $\beta=0$: both critical values lie on the circle.
+Across $1{,}053$ sampled directions, those that disconnect the lemniscate all have constant at least $1.54$.
 
-Let $Q$ be monic of degree $n\ge3$ with no $\zeta^{n-1}$ term, and
+\section{The radial direction in every degree}\label{sec:R}
+
+\begin{proof}[Proof of Theorem~\ref{thm:R}]
+After the blow-up $z=d^{1/n}\zeta$ the relevant model curve is $\Gamma=\{\mathrm{Re}\,\zeta^n=1\}$, and the radial
+constant is its corner-cutting deficit against the $2n$ rays $\mathrm{Re}\,\zeta^n=0$. We compute this deficit exactly.
+In polar coordinates $\Gamma$ has $n$ branches $r=(\cos n\varphi)^{-1/n}$, $|\varphi|<\pi/(2n)$, each asymptotic to two rays.
+Along a branch $ds=(\cos n\varphi)^{-1-1/n}\,d\varphi$, while $dr=(\cos n\varphi)^{-1-1/n}\sin(n\varphi)\,d\varphi$. With
+$\theta=n\varphi$ the half-branch deficit is
 \[
-D(Q)=\int_\R\Big[|y|^{-(n-1)/n}-\sigma_Q(iy)\Big]\,dy .
+\lim_{\theta_1\to\pi/2}\big(r(\theta_1)-s(\theta_1)\big)=1-\frac1n\int_0^{\pi/2}(1-\sin\theta)\cos^{-1-\frac1n}\theta\,d\theta,
 \]
-$D$ is the corner-cutting deficit of $Q^{-1}(i\R)$ relative to the $2n$ rays $\mathrm{Re}\,\zeta^n=0$, and governs the decay of
-$\ell$ near $z^n+1$ in the direction $Q$ (this is exactly what Sections 3--4 make rigorous for $n=3$). $D$ is invariant under adding
-imaginary constants and satisfies $D(t^nQ(\zeta/t))=t\,D(Q)$. Let $M(Q)$ be the radius of the smallest disc centred on $i\R$
-containing all critical values.
-
-\begin{proposition}\label{prop:T}
-For each $n\ge3$, $D/M^{1/n}$ attains its minimum, and some minimiser has every critical value on $i\R$ or on the boundary of
-that disc.
-\end{proposition}
-
-\begin{proof}[Sketch]
-(i) Existence: after normalisation the critical values lie in the closed unit disc; the critical-value map is finite
-(Lyashko--Looijenga), so the admissible set is compact, and $D$ is continuous.
-(ii) Fix all critical values but one, $v_k$. On each multiplicity stratum the critical values are local holomorphic coordinates.
-For $iy$ not a critical value the roots of $Q=iy$ and $1/Q'$ at them depend holomorphically on $v_k$, so $\sigma_Q(iy)$ is
-subharmonic in $v_k$ off the line; the $y$-integral is locally uniformly dominated (singularities of order
-$|y-y_j|^{-(m-1)/m}$ at fixed critical values, tails $O(|y|^{-(n+3)/n})$), hence $D$ is superharmonic in $v_k$ off $i\R$.
-(iii) A critical value in the interior of the normalising disc does not affect $M$, so the minimum principle on the two half-discs,
-lifted to the finite branched cover, pushes it to the line or the arc without increasing $D$.
+and the total is $2n$ times this. The substitution $t=\sin\theta$, followed by $u=(1-t)/(1+t)$, turns the integral into
+$2^{-1/n}\int_0^1u^{-1/(2n)}(1+u)^{1/n-1}du$, which gives the formula. The hypergeometric form is the Euler integral, and
+the expansion follows from $\int_0^1(1+u)^{-1}du=\log2$.
 \end{proof}
 
 \begin{remark}
-This is the analogue, for the decay rate, of Eremenko--Hayman's Lemma~5. A complete write-up must check the dominated-convergence
-bounds at higher-multiplicity critical points and the extension of $D$ across branch points. Numerically, five-point Laplacians of
-$D$ in one critical value are negative at all tested points ($n=3$: 5 points; $n=4$: 4 points).
+$D^{\mathrm{rad}}_2=2.39628046947\ldots$ coincides, to all twelve digits computed, with the model constant of the degree-four
+Chebyshev direction. This is consistent with $T_4=T_2\circ T_2$, and suggests a composition rule for the decay constant.
+\end{remark}
+
+\section{General degree: the decay profile}\label{sec:model}
+
+Let $Q$ be monic of degree $n\ge3$ with no $\zeta^{n-1}$ term, and define
+\[
+D(Q)=\int_\R\Big[|y|^{-(n-1)/n}-\sigma_Q(iy)\Big]\,dy .
+\]
+This is the corner-cutting deficit of $Q^{-1}(i\R)$ relative to the $2n$ rays $\mathrm{Re}\,\zeta^n=0$. It is the leading
+coefficient of the deficit along $t^nQ(z/t)-1$, as identified by Yu~\cite{Yu26}; Sections 3 and 4 make the uniform version
+rigorous for $n=3$. $D$ is unchanged by adding imaginary constants to $Q$, and $D(t^nQ(\zeta/t))=t\,D(Q)$ for $t>0$.
+Let $M(Q)$ be the radius of the smallest disc centred on $i\R$ that contains all critical values.
+
+\begin{proof}[Sketch of proof of Proposition~\ref{prop:T}]
+(i) \emph{Existence.} After normalising, the critical values lie in the closed unit disc. The critical-value map is finite
+(Lyashko and Looijenga), so the admissible set is compact, and $D$ is continuous on it.
+
+(ii) \emph{Superharmonicity.} Fix all critical values except one, $v_k$. On each stratum of fixed multiplicities the
+distinct critical values are local holomorphic coordinates. For $iy$ not a critical value, the roots of $Q=iy$ and the values
+$1/Q'$ at them depend holomorphically on $v_k$, so $\sigma_Q(iy)$ is subharmonic in $v_k$ off the line. The $y$-integral is
+locally uniformly dominated: at a fixed critical value coming from a critical point of multiplicity $m$, the singularity is
+$|y-y_j|^{-m/(m+1)}$, and the tail is $O(|y|^{-(n+3)/n})$. Hence $D$ is superharmonic in $v_k$ off $i\R$.
+
+(iii) \emph{Minimum principle.} A critical value in the interior of the normalising disc does not affect $M$. So the minimum
+principle on the two half-discs, lifted to the finite branched cover, moves it to the line or to the arc without increasing
+$D$. On the line this is the unit circle at the blow-up scale.
+\end{proof}
+
+\begin{remark}
+A complete write-up must check the domination near multiple critical points and the extension of $D$ across branch points.
+As a numerical check, five-point Laplacians of $D$ in one critical value are negative at every point tested (five points for
+$n=3$, four for $n=4$).
 \end{remark}
 
 \subsection{Numerical evidence for Conjecture~\ref{conj:petal}}
-Under the normalisation by $M$ we compared the one-petal direction with the Chebyshev direction and all other two-critical-point
-shapes $(\zeta-c)^k(\zeta+kc/(n-1-k))^{n-1-k}$:
 
 \begin{table}[h]
 \centering
@@ -217,49 +267,88 @@ shapes $(\zeta-c)^k(\zeta+kc/(n-1-k))^{n-1-k}$:
 \toprule
 $n$ & 3 & 4 & 5 & 6 & 7\\
 \midrule
-one petal & 1.290 & 1.545 & 1.746 & 1.875 & 1.954\\
-Chebyshev & 1.290 & 2.396 & 4.517 & 5.574 & 7.988\\
+one petal & 1.6252 & 1.7092 & 1.7584 & 1.7914 & 1.8153\\
+Chebyshev & 1.6252 & 2.3963 & 3.2064 & 4.0547 & 4.8944\\
 \bottomrule
 \end{tabular}
-\caption{$D/M^{1/n}$ for the one-petal and Chebyshev directions.}\label{tab:petal}
+\caption{Decay constant $D$ normalised by the largest critical point, for the one-petal and Chebyshev directions.
+The one-petal value is the smallest among all shapes with two distinct critical points in every degree tested.}\label{tab:petal}
+\end{table}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcccccc}
+\toprule
+$n$ & 3 & 4 & 5 & 6 & 7\\
+\midrule
+radial (Theorem~\ref{thm:R}) & 4.4810 & 6.5182 & 8.5390 & 10.5524 & 12.5617\\
+one petal & 0.9383 & 1.3956 & 1.6682 & 1.8501 & 1.9806\\
+ratio & 4.78 & 4.67 & 5.12 & 5.70 & 6.34\\
+$\log n$ & 1.0986 & 1.3863 & 1.6094 & 1.7918 & 1.9459\\
+\bottomrule
+\end{tabular}
+\caption{Fastest and slowest known directions, with the coefficient normalisation $\max_k|a_k|^{1/k}=1$.
+The one-petal constant stays within $4\%$ of $\log n$ for $4\le n\le7$.}\label{tab:aniso}
 \end{table}
 
 Further evidence:
 \begin{itemize}
-\item $n=4$: $2{,}988$ samples of the stratum ``all critical values on the line''; the infimum is approached as two critical
-points merge into the one-petal shape ($1.709227$ against $1.713953$ at the nearest non-degenerate sample, 20 digits, under the
-critical-point normalisation).
-\item $n=5$: $2{,}743$ stratum samples, a scan of the double-point sub-family (monotone decrease towards the triple merge) and
-high-precision checks ($1.758177$ at the one-petal shape; $1.7768$ and $1.8150$ nearby).
-\item Two-critical-value (Shabat-type) polynomials, enumerated by multiplicity pattern for $n=4,5,6$: the one-petal shape is
-the strict minimum (gaps $1.57$, $0.018$, $0.017$ at 18-digit precision). In degrees $5$ and $6$ all runners-up lie within about
-$1\%$ and have exactly one simple critical point over one of the two values.
-\item Along the line, $D$ is concave in the position of a single critical value, and of a cluster of coincident values, between
-collisions, with downward cusps at collisions ($n=4$: $810$ of $812$ uniform points with $D''<0$, the rest at noise level;
-$n=5$: five cluster runs).
+\item $n=4$: $2{,}988$ samples of the stratum on which all critical values lie on the line. The infimum is approached as two
+critical points merge into the one-petal shape ($1.709227$ against $1.713953$ at the nearest non-degenerate sample, computed
+to 20 digits).
+\item $n=5$: $2{,}743$ stratum samples, a scan of the sub-family with one double critical point (the constant decreases
+monotonically towards the triple merge), and high-precision values $1.758177$ at the one-petal shape, $1.7768$ and $1.8150$
+nearby.
+\item Polynomials with exactly two critical values (Shabat type) were enumerated by multiplicity pattern for $n=4$, $5$ and
+$6$. The one-petal shape is the strict minimum, with gaps $1.57$, $0.018$ and $0.017$ at 18 digits. In degrees $5$ and $6$
+every runner-up lies within about $1\%$ and has exactly one simple critical point over one of the two values.
+\item Along the line, $D$ is concave in the position of a single critical value, and of a cluster of coincident values,
+between collisions, with downward cusps at collisions. For $n=4$, $810$ of $812$ uniformly spaced points have $D''<0$ and the
+other two are at the level of numerical noise; for $n=5$ five cluster runs behave the same way.
 \end{itemize}
-Concavity along the line would reduce minimisers to two-valued polynomials, i.e.\ to a finite comparison over plane trees for each
-$n$; we do not have a proof of this step.
+Concavity along the line would reduce minimisers to polynomials with two critical values, which for each $n$ is a finite
+comparison over plane trees. We do not have a proof of this step. The log-convexity theorem of Kuznetsova and
+Tkachev~\cite{KT03} gives the analogous statement in the transverse direction (moving the line), but its Plancherel
+argument does not apply to moving a single critical value.
+
+\section{Open questions}
+\begin{enumerate}
+\item Prove Conjecture~\ref{conj:petal}, and in particular the concavity of $D$ along the line between collisions.
+\item Does the minimal decay constant grow like $\log n$? A proof would show that the extremal cusp degenerates slowly in
+the least favourable direction.
+\item Is there a closed form for $D_3=0.93830708586\ldots$? The radial constant is hypergeometric (Theorem~\ref{thm:R}),
+but standard constants involving $\pi$, $\sqrt3$, $\Gamma(1/3)$, $\log2$ and $\log3$ do not fit.
+\item Explain the coincidence $D^{\mathrm{rad}}_2=D(\text{Chebyshev}_4)$ by a composition law for $D$.
+\item Give an explicit global constant: $\ell(z^3-1)-\ell(p)\ge c\min(1,\delta(p))$ for all monic cubics.
+\end{enumerate}
 
 \section{Reproducibility}
-All computations use Arb ball arithmetic via \texttt{python-flint} (80-bit precision) for the certified parts, and \texttt{mpmath}
-(18--40 digits) for high-precision numerics; fast floating-point quadrature is used only for exploration, and every value near a
-degenerate polynomial quoted above was recomputed at high precision. The code and certificate logs (\texttt{final\_a.jsonl},
-\texttt{final\_b.jsonl}, \texttt{dir\_A.jsonl}, \texttt{dir\_B.jsonl}) with independent checkers are available at
-\url{[repository URL]}.
+The certified parts use Arb ball arithmetic through \texttt{python-flint} at 80-bit precision. High-precision numerics use
+\texttt{mpmath} at 14 to 40 digits. Fast floating-point quadrature was used only for exploration; it can be off by up to
+$0.025$ next to degenerate polynomials, so every value quoted above near such a polynomial was recomputed at high precision.
+The code and the certificate logs, with independent checkers, are available at
+\url{https://github.com/ashishbirr2808/erdos114-lemniscate-stability}.
 
 \subsection*{Acknowledgements}
-[To be completed.] Computations and drafting were carried out with the assistance of an AI system (Claude, Anthropic); all
-statements were checked by the author.
+Computations and drafting were carried out with the assistance of an AI system (Claude, Anthropic). The author checked the
+statements and takes responsibility for the content.
 
 \begin{thebibliography}{99}
-\bibitem{Dah26} J.~Dahlke, \emph{The cubic Erd\H{o}s--Herzog--Piranian lemniscate inequality}, Zenodo (2026).
-\bibitem{EH99} A.~Eremenko and W.~Hayman, \emph{On the length of lemniscates}, Michigan Math.\ J.\ \textbf{46} (1999), 409--415.
-\bibitem{EHP58} P.~Erd\H{o}s, F.~Herzog and G.~Piranian, \emph{Metric properties of polynomials}, J.\ Analyse Math.\ \textbf{6} (1958), 125--148.
-\bibitem{FN09} A.~Fryntov and F.~Nazarov, \emph{New estimates for the length of the Erd\H{o}s--Herzog--Piranian lemniscate}, in: Linear and Complex Analysis, AMS Transl.\ (2) \textbf{226} (2009), 49--60.
-\bibitem{KT} O.~Kuznetsova and V.~Tkachev, \emph{Length functions of lemniscates}, Manuscripta Math.\ \textbf{112} (2003), 519--538.
-\bibitem{Tao25} T.~Tao, \emph{The maximal length of the Erd\H{o}s--Herzog--Piranian lemniscate in high degree}, arXiv:2512.12455 (2025).
-\bibitem{Zha26} T.~Zhang, \emph{A proof of the Erd\H{o}s--Herzog--Piranian lemniscate conjecture}, arXiv:2611.12830 (2026).
+\bibitem{Dah26} B.~E.~Dahlke, \emph{The cubic Erd\H{o}s-Herzog-Piranian lemniscate inequality}, preprint, Zenodo (2026),
+doi:10.5281/zenodo.20318611.
+\bibitem{EH99} A.~Eremenko and W.~Hayman, \emph{On the length of lemniscates}, Michigan Math.\ J.\ \textbf{46} (1999), no.~2,
+409 to 415.
+\bibitem{EHP58} P.~Erd\H{o}s, F.~Herzog and G.~Piranian, \emph{Metric properties of polynomials}, J.\ Analyse Math.\
+\textbf{6} (1958), 125 to 148.
+\bibitem{FN08} A.~Fryntov and F.~Nazarov, \emph{New estimates for the length of the Erd\H{o}s-Herzog-Piranian lemniscate},
+arXiv:0808.0717 (2008).
+\bibitem{KT03} O.~S.~Kuznetsova and V.~G.~Tkachev, \emph{Length functions of lemniscates}, Manuscripta Math.\ \textbf{112}
+(2003), no.~4, 519 to 538.
+\bibitem{Tao25} T.~Tao, \emph{The maximal length of the Erd\H{o}s-Herzog-Piranian lemniscate in high degree},
+arXiv:2512.12455 (2025).
+\bibitem{Yu26} Y.~Yu, \emph{Erd\H{o}s-Herzog-Piranian conjecture: length deficit has a two-term expansion along homothetic
+paths}, preprint, Zenodo (2026), doi:10.5281/zenodo.24730876.
+\bibitem{Zha26} T.~Zhang, \emph{A proof of the Erd\H{o}s-Herzog-Piranian lemniscate conjecture}, arXiv:2611.12830 (2026).
 \end{thebibliography}
 
 \end{document}
